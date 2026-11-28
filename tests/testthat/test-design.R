@@ -13,6 +13,11 @@ test_that("ENDES weights are scaled and lower-case names work", {
   expect_equal(sum(weights(d)), 16)
 })
 
+test_that("the ENDES 2020 special weights are preferred when present", {
+  df <- data.frame(hv005 = rep(1e6, 8), hv005a = rep(3e6, 8), hv022 = rep(1:2, each = 4), hv001 = rep(1:4, each = 2))
+  expect_equal(sum(weights(fa_design(df, "endes"))), 24)
+})
+
 test_that("the ENDES health questionnaire weight is found, and a missing stratum says where it is", {
   df <- data.frame(peso15_amas = rep(1e6, 8), hv022 = rep(1:2, each = 4), hv001 = rep(1:4, each = 2))
   expect_equal(sum(weights(fa_design(df, "endes"))), 8)

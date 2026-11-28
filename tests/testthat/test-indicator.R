@@ -59,3 +59,15 @@ test_that("all seven indicators match INEI 2025, the latest year", {
   }
   expect_match(fa_indicator("pobreza_monetaria", 2025, cache = local_root())$source, "1387366")
 })
+
+test_that("every year with an official figure is reproduced, 2014-2025", {
+  skip_on_cran()
+  skip_if_no_local()
+  x <- fa_indicators()
+  for (i in seq_len(nrow(x))) {
+    for (y in as.integer(strsplit(x$checked_years[i], ", ")[[1]])) {
+      if (y >= 2024) next   # 2024 and 2025 are checked above with their domains
+      check_official(x$id[i], year = y)
+    }
+  }
+})

@@ -12,7 +12,10 @@
 #'
 #' * **ENDES**: `V005` (women), `HV005` (households), `PESO15_AMAS`
 #'   (health questionnaire, people aged 15 and over) or `PESOMEN12`
-#'   (children under 12), divided by 1,000,000; strata `HV022` and clusters
+#'   (children under 12), divided by 1,000,000; in 2020, when the pandemic
+#'   limited face-to-face fieldwork, the special weights `V005A` (women) and
+#'   `HV005A` (children measured for haemoglobin and anthropometry) are used
+#'   when present. Strata `HV022` and clusters
 #'   `HV001`. The health module (CSALUD01) has neither: merge it with RECH0
 #'   by `HHID` first, and the error says so if you forget.
 #' * **EPEN**: `FAC300_ANUAL` (or the quarterly and Lima weights),

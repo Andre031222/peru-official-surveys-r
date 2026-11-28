@@ -1,3 +1,12 @@
+# faperu (development version)
+
+- ENDES 2020 uses its special weights `V005A` (women) and `HV005A` (children measured for
+  haemoglobin), which INEI published because the pandemic limited face-to-face fieldwork. Child
+  anaemia 2020 now gives 40.0%, the official figure (it gave 38.3% with the household weight).
+- `fa_indicator()` carries INEI's published figures for 2014-2023 as well: monetary and extreme
+  poverty from 2014 and child anaemia (RM 363-2022) from 2020. The test suite reproduces all of
+  them.
+
 # faperu 0.4.4
 
 Corrections from our own tests on macOS (R 4.6.1), with 42 functional checks, and from
