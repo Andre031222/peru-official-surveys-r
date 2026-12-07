@@ -2,13 +2,13 @@
 
 **One catalog and one way of asking for ten official data sources of Peru: download, verify, read, weight and estimate**
 
-[![Version](https://img.shields.io/badge/Version-0.4.3-17A4AE?style=flat-square)](NEWS.md)
+[![Version](https://img.shields.io/badge/Version-0.4.5-17A4AE?style=flat-square)](NEWS.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-337AB7?style=flat-square)](LICENSE.md)
 [![R >= 4.1](https://img.shields.io/badge/R-%E2%89%A5_4.1-276DC3?style=flat-square&logo=r&logoColor=white)](https://www.r-project.org/)
 [![R CMD check](https://img.shields.io/badge/R_CMD_check-OK-2E7D32?style=flat-square)](#tests-and-performance)
 [![Tests](https://img.shields.io/badge/Tests-379_passing-2E7D32?style=flat-square)](tests/testthat/)
 [![Sources](https://img.shields.io/badge/Sources-10-C0392B?style=flat-square)](#the-ten-sources)
-[![Official figures](https://img.shields.io/badge/INEI_2024_and_2025_figures-7_reproduced-7B1FA2?style=flat-square)](#analyse-the-data)
+[![Official figures](https://img.shields.io/badge/INEI_figures_2014--2025-61_reproduced-7B1FA2?style=flat-square)](#analyse-the-data)
 
 faperu downloads, caches, checks (SHA-256), reads and weights ten official Peruvian data sources:
 ENAHO, ENDES, ENA, EPEN, ENAPRES, ENUT, ENARES and the Annual Economic Survey from INEI, the School
@@ -81,8 +81,8 @@ e <- fa_read("enaho", 2024, "5", file = "500",
 
 | Check | Result |
 |---|---|
-| Surveys with a verified design | 8 of 8 (plus 2 censuses) |
-| Official INEI figures reproduced | 7 of 7, in 2024 and in 2025 |
+| Surveys with a verified design | 7 of 8 (EEA approximate), plus 2 censuses |
+| Official INEI figures reproduced | 61 of 61, from 2014 to 2025 |
 | Cross-format check (CSV = Stata = SPSS) | Same values |
 | `R CMD check` (vignette, local and online tests) | Status OK |
 | Tests | 379 passing, 0 failing |
@@ -125,7 +125,7 @@ s$facpob <- s$factor07 * s$mieperho        # weight by persons
 fa_estimate(fa_design(s, "enaho", weight = "facpob"), "pobre", type = "prop", by = "area")
 ```
 
-Seven indicators reproduce INEI's published figures for 2024 and 2025 (monetary and extreme poverty,
+Seven indicators reproduce 61 figures that INEI published from 2014 to 2025 (monetary and extreme poverty,
 unemployment, informality, child anaemia under two definitions and women among agricultural
 producers); `fa_indicators()`
 lists them with their sources. `fa_link()` joins estimates from different surveys by department

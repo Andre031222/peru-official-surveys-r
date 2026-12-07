@@ -40,23 +40,36 @@
                        stringsAsFactors = FALSE)
     x
   }
-  r6 <- read("1638", "^RECH6")
-  r0 <- read("1629", "^RECH0")
-  r1 <- read("1629", "^RECH1")
+  # INEI renumbered the ENDES modules in 2020 (64 and 74 became 1629 and
+  # 1638), so they are found by name.
+  hh <- .module_named("endes", year, "Caracteristicas del Hogar")
+  an <- .module_named("endes", year, "Peso y talla")
+  r6 <- read(an, "^RECH6")
+  r0 <- read(hh, "^RECH0")
+  r1 <- read(hh, "^RECH1[._]")
   var <- if (criterion == "who2024") "hc57a" else "hc57"
   if (!var %in% names(r6)) .abort("not_available", "ENDES %d has no %s.", year, toupper(var))
   r1$hc0 <- r1$hvidx
-  keep0 <- intersect(c("hhid", "hv001", "hv005", "hv022", "hv024", "hv025", "ubigeo"), names(r0))
+  keep0 <- intersect(c("hhid", "hv001", "hv005", "hv005x", "hv022", "hv024", "hv025", "ubigeo"), names(r0))
   m <- merge(r6, r0[, keep0], by = "hhid")
   m <- merge(m, r1[, c("hhid", "hc0", "hv103")], by = c("hhid", "hc0"), all.x = TRUE)
   # Children 6 to 35 months who slept in the house the night before, with a valid test.
   m <- m[m$hc1 >= 6 & m$hc1 <= 35 & m$hv103 %in% 1 & m[[var]] %in% 1:4, , drop = FALSE]
   m$fa_y <- as.numeric(m[[var]] %in% 1:3)
-  .design(m, "endes")
+  # INEI's technical sheets give a child weight for these indicators in two
+  # rounds: HV005A (2020, child measurements) and HV005X (2015, children
+  # under 5). Elsewhere it is the household weight.
+  w <- intersect(c("hv005a", "hv005x", "hv005"), names(m))[1]
+  .design(m, "endes", weight = w)
 }
 
 .recipe_ena_women <- function(year, cache) {
-  a <- as.data.frame(fa_read("ena", year, "1911", cache = cache))
+  # The chapter on the producer has a new module code in every round.
+  a <- as.data.frame(fa_read("ena", year, .module_named("ena", year, "PRODUCTOR/A AGROPECUARIO/A Y SU FAMILIA"),
+                             cache = cache))
+  if (is.null(a$p1102) || is.null(a$p1103)) {
+    .abort("not_available", "ENA %d has no P1102 and P1103 in the producer chapter.", year)
+  }
   # Producers who answered (P1102 == 1). Agricultural firms (CODIGO 2) are
   # another frame and have no sex; older files mark them only by an empty
   # stratum.
@@ -77,4 +90,14 @@
       if (grepl("single cluster", conditionMessage(w))) invokeRestart("muffleWarning")
     }
   )
+}
+
+# Code of the one module of a year whose name matches `pattern`.
+.module_named <- function(survey, year, pattern) {
+  cat <- fa_catalog(survey, year)
+  hit <- cat$module[grepl(pattern, cat$name, ignore.case = TRUE, fixed = FALSE)]
+  if (length(hit) != 1L) {
+    .abort("not_available", "No single %s module named \"%s\" in %d.", toupper(survey), pattern, as.integer(year))
+  }
+  as.character(hit)
 }

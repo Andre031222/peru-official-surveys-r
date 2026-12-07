@@ -12,10 +12,12 @@
 #'
 #' * **ENDES**: `V005` (women), `HV005` (households), `PESO15_AMAS`
 #'   (health questionnaire, people aged 15 and over) or `PESOMEN12`
-#'   (children under 12), divided by 1,000,000; in 2020, when the pandemic
-#'   limited face-to-face fieldwork, the special weights `V005A` (women) and
-#'   `HV005A` (children measured for haemoglobin and anthropometry) are used
-#'   when present. Strata `HV022` and clusters
+#'   (children under 12), divided by 1,000,000. Two rounds carry extra
+#'   weights that INEI's technical sheets reserve for some indicators and that
+#'   are never chosen by default: `HV005X` in 2015 (children under 5) and, in
+#'   2020, `HV005A` (child measurements: malnutrition and anaemia) and `V005A`
+#'   (women's measurements). A message names them when they are in the data;
+#'   pass one as `weight` to use it. Strata `HV022` and clusters
 #'   `HV001`. The health module (CSALUD01) has neither: merge it with RECH0
 #'   by `HHID` first, and the error says so if you forget.
 #' * **EPEN**: `FAC300_ANUAL` (or the quarterly and Lima weights),
@@ -91,7 +93,15 @@ fa_design <- function(data, survey, weight = NULL, strata = NULL, cluster = NULL
   w <- .find_var(data, .or(weight, unlist(dz$peso)), "weight", x)
   s <- if (certainty || ena) NULL else .find_var(data, .or(strata, unlist(dz$estrato)), "strata", x, optional = TRUE)
   k <- if (one_stage) NULL else .find_var(data, .or(cluster, unlist(dz$conglomerado)), "cluster", x, optional = TRUE)
-  scale <- if (is.null(weight)) as.numeric(.or(dz$escala, 1)) else 1
+  # The scale of the catalog (ENDES weights come times 1,000,000) also applies
+  # to a weight of the same survey that the user names.
+  known <- toupper(c(unlist(dz$peso), unlist(dz$peso_especial)))
+  scale <- if (is.null(weight) || toupper(weight) %in% known) as.numeric(.or(dz$escala, 1)) else 1
+  special <- names(data)[toupper(names(data)) %in% toupper(unlist(dz$peso_especial))]
+  if (is.null(weight) && length(special) > 0L) {
+    message(sprintf("%s: the data also carry %s, which INEI reserves for some indicators (see ?fa_design); using %s. Pass `weight =` to change it.",
+                    x$siglas, paste(toupper(special), collapse = ", "), toupper(w)))
+  }
 
   data <- as.data.frame(data)
   data$.fa_weight <- as.numeric(data[[w]]) * scale

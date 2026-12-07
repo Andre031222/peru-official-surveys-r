@@ -1,11 +1,23 @@
-# faperu (development version)
+# faperu 0.4.5
 
-- ENDES 2020 uses its special weights `V005A` (women) and `HV005A` (children measured for
-  haemoglobin), which INEI published because the pandemic limited face-to-face fieldwork. Child
-  anaemia 2020 now gives 40.0%, the official figure (it gave 38.3% with the household weight).
-- `fa_indicator()` carries INEI's published figures for 2014-2023 as well: monetary and extreme
-  poverty from 2014 and child anaemia (RM 363-2022) from 2020. The test suite reproduces all of
-  them.
+The ready indicators now cover every round, and each year with a published INEI figure is
+checked: 61 figures from 2014 to 2025 are reproduced at the published decimal.
+
+- `fa_indicator()` finds the ENDES and ENA modules by name, because INEI renumbers them
+  (ENDES modules 64 and 74 became 1629 and 1638 in 2020; the ENA producer chapter has a new
+  code every round). Child anaemia (RM 363-2022) now works from 2010 and women producers from
+  2014; before, both failed outside 2020-2025 and 2024-2025.
+- Child anaemia uses the child weight that INEI's technical sheets give for two rounds:
+  `HV005X` in 2015 and `HV005A` in 2020. With the household weight the 2020 figure was 38.3%
+  instead of the official 40.0%.
+- `fa_design()` never picks these special ENDES weights (`HV005X`, `HV005A`, `V005A`, `V005V`)
+  by itself, because INEI reserves them for some indicators. It names them in a message when
+  they are in the data, and scales them like any ENDES weight when passed as `weight`.
+- Zip files that R's own reader calls corrupt although they are sound are unpacked with the
+  system `unzip` when it is installed. The annual EPEN 2022 file could not be read before.
+- `fa_indicators()` carries INEI's published figures for earlier years, each with its source:
+  monetary and extreme poverty 2014-2023, child anaemia 2014-2023 and women producers 2018,
+  2019, 2022 and 2023.
 
 # faperu 0.4.4
 

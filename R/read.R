@@ -134,17 +134,49 @@ fa_variables <- function(survey, year, module, file = NULL, format = "auto", ser
   name <- lst$Name
   keep <- grepl(.data_ext, name, ignore.case = TRUE, useBytes = TRUE)
   ok <- validUTF8(name)
-  if (any(keep & ok)) utils::unzip(zip, files = name[keep & ok], exdir = dir)
   # A session that is not UTF-8 (LC_ALL=C) cannot write "\u00f1" in a file
   # name at all; there the name is spelt in plain ASCII.
   native <- if (isTRUE(l10n_info()[["UTF-8"]])) identity else
     function(n) iconv(n, "UTF-8", "ASCII", sub = "_")
-  for (i in which(keep & !ok)) {
-    to <- file.path(dir, native(iconv(name[i], "latin1", "UTF-8")))
+  done <- tryCatch({
+    if (any(keep & ok)) utils::unzip(zip, files = name[keep & ok], exdir = dir)
+    for (i in which(keep & !ok)) {
+      to <- file.path(dir, native(iconv(name[i], "latin1", "UTF-8")))
+      dir.create(dirname(to), recursive = TRUE, showWarnings = FALSE)
+      con <- unz(zip, name[i], open = "rb")
+      on.exit(try(close(con), silent = TRUE), add = TRUE)
+      writeBin(readBin(con, "raw", lst$Length[i]), to)
+    }
+    TRUE
+  }, warning = function(w) FALSE, error = function(e) FALSE)
+  if (!done) .unzip_external(zip, dir, native)
+  invisible(dir)
+}
+
+# R's own reader calls some INEI zips corrupt although they are sound (the
+# annual EPEN 2022 file, whose name is stored in code page 850). The system
+# `unzip` reads them; the data files are then copied out under UTF-8 names.
+.unzip_external <- function(zip, dir, native = identity) {
+  prog <- Sys.which("unzip")
+  if (!nzchar(prog)) {
+    .abort("unzip", "R cannot unpack %s and no `unzip` program was found. Unpack it by hand into %s and read it again.",
+           basename(zip), dir)
+  }
+  tmp <- tempfile("fa_unzip")
+  dir.create(tmp)
+  on.exit(unlink(tmp, recursive = TRUE), add = TRUE)
+  status <- suppressWarnings(system2(prog, c("-qq", "-o", shQuote(zip), "-d", shQuote(tmp)),
+                                     stdout = FALSE, stderr = FALSE))
+  files <- list.files(tmp, recursive = TRUE)
+  files <- files[grepl(.data_ext, files, ignore.case = TRUE, useBytes = TRUE)]
+  if (length(files) == 0L) {
+    .abort("unzip", "Could not unpack %s (unzip status %s).", basename(zip), status)
+  }
+  for (f in files) {
+    nice <- if (validUTF8(f)) f else iconv(f, "latin1", "UTF-8")
+    to <- file.path(dir, native(nice))
     dir.create(dirname(to), recursive = TRUE, showWarnings = FALSE)
-    con <- unz(zip, name[i], open = "rb")
-    writeBin(readBin(con, "raw", lst$Length[i]), to)
-    close(con)
+    file.copy(file.path(tmp, f), to, overwrite = TRUE)
   }
   invisible(dir)
 }

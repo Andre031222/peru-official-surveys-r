@@ -67,7 +67,8 @@ test_that("every year with an official figure is reproduced, 2014-2025", {
   for (i in seq_len(nrow(x))) {
     for (y in as.integer(strsplit(x$checked_years[i], ", ")[[1]])) {
       if (y >= 2024) next   # 2024 and 2025 are checked above with their domains
-      check_official(x$id[i], year = y)
+      # The ENA before 2023 warns that DOMINIO is its stratum; that is expected here.
+      suppressWarnings(check_official(x$id[i], year = y), classes = "faperu_warning_ena_strata")
     }
   }
 })

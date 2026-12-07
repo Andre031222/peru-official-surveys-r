@@ -43,10 +43,12 @@ the headers of 2024 and 2025 files; the \code{diseno} entry of each YAML in
 \itemize{
 \item \strong{ENDES}: \code{V005} (women), \code{HV005} (households), \code{PESO15_AMAS}
 (health questionnaire, people aged 15 and over) or \code{PESOMEN12}
-(children under 12), divided by 1,000,000; in 2020, when the pandemic
-limited face-to-face fieldwork, the special weights \code{V005A} (women) and
-\code{HV005A} (children measured for haemoglobin and anthropometry) are used
-when present. Strata \code{HV022} and clusters
+(children under 12), divided by 1,000,000. Two rounds carry extra
+weights that INEI's technical sheets reserve for some indicators and that
+are never chosen by default: \code{HV005X} in 2015 (children under 5) and, in
+2020, \code{HV005A} (child measurements: malnutrition and anaemia) and \code{V005A}
+(women's measurements). A message names them when they are in the data;
+pass one as \code{weight} to use it. Strata \code{HV022} and clusters
 \code{HV001}. The health module (CSALUD01) has neither: merge it with RECH0
 by \code{HHID} first, and the error says so if you forget.
 \item \strong{EPEN}: \code{FAC300_ANUAL} (or the quarterly and Lima weights),
