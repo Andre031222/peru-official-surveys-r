@@ -13,7 +13,10 @@ check_official <- function(id, by = "national", year = 2024) {
   r <- suppressMessages(fa_indicator(id, year, by = by, cache = local_root()))
   k <- !is.na(r$official)
   expect_true(any(k), label = paste(id, by, year, "has an official figure"))
-  expect_equal(round(100 * r$estimate[k], 1), round(100 * r$official[k], 1), label = paste(id, by, year))
+  # Shares are published as percentages with one decimal; money in whole soles.
+  soles <- grepl("soles", .indicators[[id]]$label)
+  f <- if (soles) function(v) round(v) else function(v) round(100 * v, 1)
+  expect_equal(f(r$estimate[k]), f(r$official[k]), label = paste(id, by, year))
   r
 }
 
@@ -67,8 +70,21 @@ test_that("every year with an official figure is reproduced, 2014-2025", {
   for (i in seq_len(nrow(x))) {
     for (y in as.integer(strsplit(x$checked_years[i], ", ")[[1]])) {
       if (y >= 2024) next   # 2024 and 2025 are checked above with their domains
+      if (x$id[i] %in% c("brecha_pobreza", "severidad_pobreza", "gasto_real", "ingreso_real")) next   # below
       # The ENA before 2023 warns that DOMINIO is its stratum; that is expected here.
       suppressWarnings(check_official(x$id[i], year = y), classes = "faperu_warning_ena_strata")
+    }
+  }
+})
+
+test_that("poverty gap, severity, real spending and income match the INEI report 2016-2025", {
+  skip_on_cran()
+  skip_if_no_local()
+  for (id in c("brecha_pobreza", "severidad_pobreza", "gasto_real", "ingreso_real")) {
+    for (y in as.integer(names(.indicators[[id]]$official))) {
+      check_official(id, year = y)
+      r <- check_official(id, by = "area", year = y)
+      expect_equal(sum(!is.na(r$official)), 2L)
     }
   }
 })

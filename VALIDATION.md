@@ -1,0 +1,207 @@
+# Validation against official INEI figures
+
+faperu 0.4.5 reproduces **127 of 127** figures that INEI published, at the decimal INEI printed.
+Generated on 2026-12-10 with `data-raw/validation.R`; the table is also in `validation/validation.csv`.
+
+Each figure is computed from the microdata with its sampling design (`fa_indicator()`) and compared
+with the number in the INEI publication named in the last column. Percentages are compared at one
+decimal, money in whole soles. The same comparison runs in the package tests (`tests/testthat/test-indicator.R`).
+
+| Indicator | Survey | Years | Figures | Match | Largest gap |
+|---|---|---|---:|---:|---:|
+| `pobreza_monetaria` | ENAHO | 2014-2025 | 16 | 16 | 0.05 points |
+| `pobreza_extrema` | ENAHO | 2014-2025 | 13 | 13 | 0.05 points |
+| `brecha_pobreza` | ENAHO | 2016-2025 | 30 | 30 | 0.05 points |
+| `severidad_pobreza` | ENAHO | 2016-2025 | 30 | 30 | 0.05 points |
+| `gasto_real` | ENAHO | 2025 | 3 | 3 | 0.4 soles |
+| `ingreso_real` | ENAHO | 2025 | 3 | 3 | 0.3 soles |
+| `desempleo` | EPEN | 2024-2025 | 2 | 2 | 0.03 points |
+| `informalidad` | EPEN | 2024-2025 | 4 | 4 | 0.05 points |
+| `anemia_6_35` | ENDES | 2024-2025 | 6 | 6 | 0.05 points |
+| `anemia_6_35_rm363` | ENDES | 2014-2025 | 14 | 14 | 0.05 points |
+| `mujeres_productoras` | ENA | 2018-2025 | 6 | 6 | 0.05 points |
+
+## Every figure
+
+### `pobreza_monetaria`
+
+| Year | Domain | faperu | INEI | Match | Source |
+|---:|---|---:|---:|:---:|---|
+| 2025 | national | 25.67 | 25.7 | yes | [INEI, press release of 5 May 2026 (poverty 2025)](https://www.gob.pe/institucion/inei/noticias/1387366) |
+| 2025 | urban | 23.41 | 23.4 | yes | [INEI, press release of 5 May 2026 (poverty 2025)](https://www.gob.pe/institucion/inei/noticias/1387366) |
+| 2025 | rural | 35.45 | 35.5 | yes | [INEI, press release of 5 May 2026 (poverty 2025)](https://www.gob.pe/institucion/inei/noticias/1387366) |
+| 2024 | national | 27.58 | 27.6 | yes | [INEI, press release of 8 May 2025](https://www.gob.pe/institucion/inei/noticias/1164173) |
+| 2024 | urban | 24.81 | 24.8 | yes | [INEI, press release of 8 May 2025](https://www.gob.pe/institucion/inei/noticias/1164173) |
+| 2024 | rural | 39.30 | 39.3 | yes | [INEI, press release of 8 May 2025](https://www.gob.pe/institucion/inei/noticias/1164173) |
+| 2023 | national | 29.05 | 29.0 | yes | [INEI, press release of 9 May 2024 (poverty 2023)](https://www.gob.pe/institucion/inei/noticias/951234) |
+| 2022 | national | 27.52 | 27.5 | yes | [INEI, press release of 9 May 2024 (poverty 2023)](https://www.gob.pe/institucion/inei/noticias/951234) |
+| 2021 | national | 25.87 | 25.9 | yes | [INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf) |
+| 2020 | national | 30.13 | 30.1 | yes | [INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf) |
+| 2019 | national | 20.19 | 20.2 | yes | [INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf) |
+| 2018 | national | 20.49 | 20.5 | yes | [INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf) |
+| 2017 | national | 21.70 | 21.7 | yes | [INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf) |
+| 2016 | national | 20.74 | 20.7 | yes | [INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf) |
+| 2015 | national | 21.77 | 21.8 | yes | [INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf) |
+| 2014 | national | 22.73 | 22.7 | yes | [INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf) |
+
+### `pobreza_extrema`
+
+| Year | Domain | faperu | INEI | Match | Source |
+|---:|---|---:|---:|:---:|---|
+| 2025 | national | 4.65 | 4.7 | yes | [INEI, press release of 5 May 2026 (poverty 2025)](https://www.gob.pe/institucion/inei/noticias/1387366) |
+| 2025 | rural | 11.41 | 11.4 | yes | [INEI, press release of 5 May 2026 (poverty 2025)](https://www.gob.pe/institucion/inei/noticias/1387366) |
+| 2024 | national | 5.50 | 5.5 | yes | [INEI, press release of 8 May 2025](https://www.gob.pe/institucion/inei/noticias/1164173) |
+| 2023 | national | 5.75 | 5.7 | yes | [INEI, press release of 9 May 2024 (poverty 2023)](https://www.gob.pe/institucion/inei/noticias/951234) |
+| 2022 | national | 5.01 | 5.0 | yes | [INEI, press release of 9 May 2024 (poverty 2023)](https://www.gob.pe/institucion/inei/noticias/951234) |
+| 2021 | national | 4.12 | 4.1 | yes | [INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf) |
+| 2020 | national | 5.15 | 5.1 | yes | [INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf) |
+| 2019 | national | 2.85 | 2.9 | yes | [INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf) |
+| 2018 | national | 2.81 | 2.8 | yes | [INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf) |
+| 2017 | national | 3.79 | 3.8 | yes | [INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf) |
+| 2016 | national | 3.77 | 3.8 | yes | [INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf) |
+| 2015 | national | 4.07 | 4.1 | yes | [INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf) |
+| 2014 | national | 4.28 | 4.3 | yes | [INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf) |
+
+### `brecha_pobreza`
+
+| Year | Domain | faperu | INEI | Match | Source |
+|---:|---|---:|---:|:---:|---|
+| 2025 | national | 6.28 | 6.3 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2025 | urban | 5.44 | 5.4 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2025 | rural | 9.90 | 9.9 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2024 | national | 7.21 | 7.2 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2024 | urban | 6.01 | 6.0 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2024 | rural | 12.27 | 12.3 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2023 | national | 7.54 | 7.5 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2023 | urban | 6.32 | 6.3 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2023 | rural | 12.56 | 12.6 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2022 | national | 7.12 | 7.1 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2022 | urban | 5.79 | 5.8 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2022 | rural | 12.46 | 12.5 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2021 | national | 6.44 | 6.4 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2021 | urban | 5.18 | 5.2 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2021 | rural | 11.36 | 11.4 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2020 | national | 7.83 | 7.8 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2020 | urban | 6.38 | 6.4 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2020 | rural | 13.31 | 13.3 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2019 | national | 4.48 | 4.5 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2019 | urban | 2.85 | 2.9 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2019 | rural | 10.43 | 10.4 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2018 | national | 4.59 | 4.6 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2018 | urban | 2.85 | 2.8 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2018 | rural | 10.80 | 10.8 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2017 | national | 5.21 | 5.2 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2017 | urban | 3.10 | 3.1 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2017 | rural | 12.50 | 12.5 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2016 | national | 4.98 | 5.0 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2016 | urban | 2.78 | 2.8 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2016 | rural | 12.33 | 12.3 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+
+### `severidad_pobreza`
+
+| Year | Domain | faperu | INEI | Match | Source |
+|---:|---|---:|---:|:---:|---|
+| 2025 | national | 2.32 | 2.3 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2025 | urban | 1.94 | 1.9 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2025 | rural | 4.00 | 4.0 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2024 | national | 2.70 | 2.7 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2024 | urban | 2.12 | 2.1 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2024 | rural | 5.12 | 5.1 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2023 | national | 2.82 | 2.8 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2023 | urban | 2.21 | 2.2 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2023 | rural | 5.31 | 5.3 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2022 | national | 2.65 | 2.7 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2022 | urban | 2.03 | 2.0 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2022 | rural | 5.15 | 5.1 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2021 | national | 2.34 | 2.3 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2021 | urban | 1.78 | 1.8 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2021 | rural | 4.55 | 4.5 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2020 | national | 2.95 | 3.0 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2020 | urban | 2.30 | 2.3 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2020 | rural | 5.44 | 5.4 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2019 | national | 1.52 | 1.5 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2019 | urban | 0.88 | 0.9 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2019 | rural | 3.85 | 3.8 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2018 | national | 1.54 | 1.5 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2018 | urban | 0.85 | 0.9 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2018 | rural | 3.97 | 4.0 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2017 | national | 1.86 | 1.9 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2017 | urban | 0.98 | 1.0 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2017 | rural | 4.91 | 4.9 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2016 | national | 1.78 | 1.8 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2016 | urban | 0.87 | 0.9 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2016 | rural | 4.83 | 4.8 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+
+### `gasto_real`
+
+| Year | Domain | faperu | INEI | Match | Source |
+|---:|---|---:|---:|:---:|---|
+| 2025 | national | 920.4 | 920 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), charts 2.1, 2.17 and by area](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2025 | urban | 990.7 | 991 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), charts 2.1, 2.17 and by area](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2025 | rural | 615.2 | 615 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), charts 2.1, 2.17 and by area](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+
+### `ingreso_real`
+
+| Year | Domain | faperu | INEI | Match | Source |
+|---:|---|---:|---:|:---:|---|
+| 2025 | national | 1252.3 | 1252 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), charts 2.1, 2.17 and by area](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2025 | urban | 1362.0 | 1362 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), charts 2.1, 2.17 and by area](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+| 2025 | rural | 776.2 | 776 | yes | [INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), charts 2.1, 2.17 and by area](https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf) |
+
+### `desempleo`
+
+| Year | Domain | faperu | INEI | Match | Source |
+|---:|---|---:|---:|:---:|---|
+| 2025 | national | 4.88 | 4.9 | yes | [INEI, EPEN 2025, as reported by El Peruano](https://elperuano.pe/noticia/289261-inei-poblacion-ocupada-aumento-15-en-el-ano-2025-a-nivel-nacional) |
+| 2024 | national | 5.57 | 5.6 | yes | [INEI, Informe tecnico Empleo Nacional (EPEN), annual 2024](https://www.inei.gob.pe/media/MenuRecursivo/boletines/informe-tecnico_empleonacional.pdf) |
+
+### `informalidad`
+
+| Year | Domain | faperu | INEI | Match | Source |
+|---:|---|---:|---:|:---:|---|
+| 2025 | national | 70.16 | 70.2 | yes | [INEI, EPEN January-December 2025, as reported by Infobae on 1 April 2026](https://www.infobae.com/peru/2026/04/01/inei-confirma-que-7-de-cada-10-trabajadores-en-peru-son-informales-pierden-acceso-a-cts-seguro-y-pension/) |
+| 2025 | urban | 64.50 | 64.5 | yes | [INEI, EPEN January-December 2025, as reported by Infobae on 1 April 2026](https://www.infobae.com/peru/2026/04/01/inei-confirma-que-7-de-cada-10-trabajadores-en-peru-son-informales-pierden-acceso-a-cts-seguro-y-pension/) |
+| 2025 | rural | 94.76 | 94.8 | yes | [INEI, EPEN January-December 2025, as reported by Infobae on 1 April 2026](https://www.infobae.com/peru/2026/04/01/inei-confirma-que-7-de-cada-10-trabajadores-en-peru-son-informales-pierden-acceso-a-cts-seguro-y-pension/) |
+| 2024 | national | 70.95 | 70.9 | yes | [INEI, Informe tecnico Empleo Nacional (EPEN), annual 2024](https://www.inei.gob.pe/media/MenuRecursivo/boletines/informe-tecnico_empleonacional.pdf) |
+
+### `anemia_6_35`
+
+| Year | Domain | faperu | INEI | Match | Source |
+|---:|---|---:|---:|:---:|---|
+| 2025 | national | 34.90 | 34.9 | yes | [INEI, press release on ENDES 2025 (Programas Presupuestales)](https://www.gob.pe/institucion/inei/noticias/1392685) |
+| 2025 | urban | 31.47 | 31.5 | yes | [INEI, press release on ENDES 2025 (Programas Presupuestales)](https://www.gob.pe/institucion/inei/noticias/1392685) |
+| 2025 | rural | 43.18 | 43.2 | yes | [INEI, press release on ENDES 2025 (Programas Presupuestales)](https://www.gob.pe/institucion/inei/noticias/1392685) |
+| 2024 | national | 35.33 | 35.3 | yes | [INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2024](https://proyectos.inei.gob.pe/endes/2024/ppr2/Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2024.pdf) |
+| 2024 | urban | 31.23 | 31.2 | yes | [INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2024](https://proyectos.inei.gob.pe/endes/2024/ppr2/Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2024.pdf) |
+| 2024 | rural | 44.65 | 44.7 | yes | [INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2024](https://proyectos.inei.gob.pe/endes/2024/ppr2/Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2024.pdf) |
+
+### `anemia_6_35_rm363`
+
+| Year | Domain | faperu | INEI | Match | Source |
+|---:|---|---:|---:|:---:|---|
+| 2025 | national | 43.39 | 43.4 | yes | [INEI, ENDES 2025, as reported by Infobae on 18 May 2026](https://www.infobae.com/peru/2026/05/18/desnutricion-cronica-y-anemia-infantil-en-peru-cifras-estancadas-y-avances-minimos-segun-la-endes-2025/) |
+| 2024 | national | 43.74 | 43.7 | yes | [INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2024](https://proyectos.inei.gob.pe/endes/2024/ppr2/Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2024.pdf) |
+| 2024 | urban | 40.17 | 40.2 | yes | [INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2024](https://proyectos.inei.gob.pe/endes/2024/ppr2/Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2024.pdf) |
+| 2024 | rural | 51.85 | 51.9 | yes | [INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2024](https://proyectos.inei.gob.pe/endes/2024/ppr2/Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2024.pdf) |
+| 2023 | national | 43.10 | 43.1 | yes | [INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2024](https://proyectos.inei.gob.pe/endes/2024/ppr2/Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2024.pdf) |
+| 2022 | national | 42.42 | 42.4 | yes | [INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2024](https://proyectos.inei.gob.pe/endes/2024/ppr2/Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2024.pdf) |
+| 2021 | national | 38.81 | 38.8 | yes | [INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2024](https://proyectos.inei.gob.pe/endes/2024/ppr2/Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2024.pdf) |
+| 2020 | national | 39.97 | 40.0 | yes | [INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2024](https://proyectos.inei.gob.pe/endes/2024/ppr2/Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2024.pdf) |
+| 2019 | national | 40.06 | 40.1 | yes | [INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2014-2019](https://proyectos.inei.gob.pe/endes/2019/ppr/Indicadores%20de%20Resultados%20de%20los%20Programas%20Presupuestales_ENDES_2014_2019.pdf) |
+| 2018 | national | 43.55 | 43.5 | yes | [INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2014-2019](https://proyectos.inei.gob.pe/endes/2019/ppr/Indicadores%20de%20Resultados%20de%20los%20Programas%20Presupuestales_ENDES_2014_2019.pdf) |
+| 2017 | national | 43.61 | 43.6 | yes | [INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2014-2019](https://proyectos.inei.gob.pe/endes/2019/ppr/Indicadores%20de%20Resultados%20de%20los%20Programas%20Presupuestales_ENDES_2014_2019.pdf) |
+| 2016 | national | 43.59 | 43.6 | yes | [INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2014-2019](https://proyectos.inei.gob.pe/endes/2019/ppr/Indicadores%20de%20Resultados%20de%20los%20Programas%20Presupuestales_ENDES_2014_2019.pdf) |
+| 2015 | national | 43.51 | 43.5 | yes | [INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2014-2019](https://proyectos.inei.gob.pe/endes/2019/ppr/Indicadores%20de%20Resultados%20de%20los%20Programas%20Presupuestales_ENDES_2014_2019.pdf) |
+| 2014 | national | 46.85 | 46.8 | yes | [INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2014-2019](https://proyectos.inei.gob.pe/endes/2019/ppr/Indicadores%20de%20Resultados%20de%20los%20Programas%20Presupuestales_ENDES_2014_2019.pdf) |
+
+### `mujeres_productoras`
+
+| Year | Domain | faperu | INEI | Match | Source |
+|---:|---|---:|---:|:---:|---|
+| 2025 | national | 31.18 | 31.2 | yes | [INEI, ENA 2025 results, as reported by Infobae on 19 June 2026](https://www.infobae.com/peru/2026/06/19/participacion-femenina-en-el-agro-peruano-baja-a-312-segun-el-inei/) |
+| 2024 | national | 31.46 | 31.5 | yes | [INEI, Productores agropecuarios: principales resultados de la ENA 2018-2019 y 2022-2024](https://www.gob.pe/institucion/inei/informes-publicaciones/6879473) |
+| 2023 | national | 31.97 | 32.0 | yes | [INEI, Productores agropecuarios: principales resultados de la ENA 2018-2019 y 2022-2024](https://www.gob.pe/institucion/inei/informes-publicaciones/6879473) |
+| 2022 | national | 33.35 | 33.4 | yes | [INEI, Productores agropecuarios: principales resultados de la ENA 2018-2019 y 2022-2024](https://www.gob.pe/institucion/inei/informes-publicaciones/6879473) |
+| 2019 | national | 30.78 | 30.8 | yes | [INEI, Productores agropecuarios: principales resultados de la ENA 2018-2019 y 2022-2024](https://www.gob.pe/institucion/inei/informes-publicaciones/6879473) |
+| 2018 | national | 30.03 | 30.0 | yes | [INEI, Productores agropecuarios: principales resultados de la ENA 2018-2019 y 2022-2024](https://www.gob.pe/institucion/inei/informes-publicaciones/6879473) |
+

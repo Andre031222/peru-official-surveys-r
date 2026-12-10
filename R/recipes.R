@@ -14,6 +14,35 @@
   .design(s, "enaho", weight = "fa_w")
 }
 
+# Foster-Greer-Thorbecke: the mean over people of ((z - y) / z)^alpha for the
+# poor, with y the monthly spending per person and z the poverty line, both
+# in the prices of the household's area (INEI, informe tecnico de pobreza).
+.recipe_enaho_fgt <- function(year, cache, alpha = 1) {
+  s <- .enaho_sumaria(year, cache)
+  y <- .num(s$gashog2d) / (12 * .num(s$mieperho))
+  z <- .num(s$linea)
+  s$fa_y <- pmax(0, (z - y) / z)^alpha
+  .design(s, "enaho", weight = "fa_w")
+}
+
+# Spending or income per person per month at Lima prices: the yearly
+# household value over 12, household size and the spatial deflator LD.
+# INEI reports spending with GASHOG2D and income with the gross INGHOG1D.
+.recipe_enaho_real <- function(year, cache, var) {
+  s <- .enaho_sumaria(year, cache)
+  s$fa_y <- .num(s[[var]]) / (12 * .num(s$mieperho) * .num(s$ld))
+  .design(s, "enaho", weight = "fa_w")
+}
+
+.enaho_sumaria <- function(year, cache) {
+  s <- fa_read("enaho", year, "34", file = sprintf("Sumaria-%d\\.", year),
+               series = "anual", cache = cache)
+  s <- as.data.frame(s)
+  s$fa_w <- .num(s$factor07) * .num(s$mieperho)
+  s$area <- ifelse(.num(s$estrato) <= 5, 1, 2)
+  s
+}
+
 .recipe_epen <- function(year, cache, what) {
   cat <- fa_catalog("epen", year)
   hit <- cat[cat$series == "departamentos" & grepl("^Anual", cat$period), , drop = FALSE]

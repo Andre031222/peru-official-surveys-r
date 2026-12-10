@@ -57,6 +57,70 @@
                `2024` = "INEI, press release of 8 May 2025, https://www.gob.pe/institucion/inei/noticias/1164173",
                `2025` = "INEI, press release of 5 May 2026 (poverty 2025), https://www.gob.pe/institucion/inei/noticias/1387366")
   ),
+  brecha_pobreza = list(
+    survey = "enaho", label = "Poverty gap, FGT1 (share of the poverty line)", type = "mean",
+    recipe = function(year, cache) .recipe_enaho_fgt(year, cache, alpha = 1),
+    official = list(
+                    `2016` = c(national = 0.05, urban = 0.028, rural = 0.123),
+                    `2017` = c(national = 0.052, urban = 0.031, rural = 0.125),
+                    `2018` = c(national = 0.046, urban = 0.028, rural = 0.108),
+                    `2019` = c(national = 0.045, urban = 0.029, rural = 0.104),
+                    `2020` = c(national = 0.078, urban = 0.064, rural = 0.133),
+                    `2021` = c(national = 0.064, urban = 0.052, rural = 0.114),
+                    `2022` = c(national = 0.071, urban = 0.058, rural = 0.125),
+                    `2023` = c(national = 0.075, urban = 0.063, rural = 0.126),
+                    `2024` = c(national = 0.072, urban = 0.06, rural = 0.123),
+                    `2025` = c(national = 0.063, urban = 0.054, rural = 0.099)),
+    source = c(
+               `2016` = "INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables, https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf",
+               `2017` = "INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables, https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf",
+               `2018` = "INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables, https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf",
+               `2019` = "INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables, https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf",
+               `2020` = "INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables, https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf",
+               `2021` = "INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables, https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf",
+               `2022` = "INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables, https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf",
+               `2023` = "INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables, https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf",
+               `2024` = "INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables, https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf",
+               `2025` = "INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables, https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf")
+  ),
+  severidad_pobreza = list(
+    survey = "enaho", label = "Poverty severity, FGT2", type = "mean",
+    recipe = function(year, cache) .recipe_enaho_fgt(year, cache, alpha = 2),
+    official = list(
+                    `2016` = c(national = 0.018, urban = 0.009, rural = 0.048),
+                    `2017` = c(national = 0.019, urban = 0.01, rural = 0.049),
+                    `2018` = c(national = 0.015, urban = 0.009, rural = 0.04),
+                    `2019` = c(national = 0.015, urban = 0.009, rural = 0.038),
+                    `2020` = c(national = 0.03, urban = 0.023, rural = 0.054),
+                    `2021` = c(national = 0.023, urban = 0.018, rural = 0.045),
+                    `2022` = c(national = 0.027, urban = 0.02, rural = 0.051),
+                    `2023` = c(national = 0.028, urban = 0.022, rural = 0.053),
+                    `2024` = c(national = 0.027, urban = 0.021, rural = 0.051),
+                    `2025` = c(national = 0.023, urban = 0.019, rural = 0.04)),
+    source = c(
+               `2016` = "INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables, https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf",
+               `2017` = "INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables, https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf",
+               `2018` = "INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables, https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf",
+               `2019` = "INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables, https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf",
+               `2020` = "INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables, https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf",
+               `2021` = "INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables, https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf",
+               `2022` = "INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables, https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf",
+               `2023` = "INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables, https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf",
+               `2024` = "INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables, https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf",
+               `2025` = "INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), annex tables, https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf")
+  ),
+  gasto_real = list(
+    survey = "enaho", label = "Real spending per person per month (soles at Lima prices)", type = "mean",
+    recipe = function(year, cache) .recipe_enaho_real(year, cache, "gashog2d"),
+    official = list(`2025` = c(national = 920, urban = 991, rural = 615)),
+    source = c(`2025` = "INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), charts 2.1, 2.17 and by area, https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf")
+  ),
+  ingreso_real = list(
+    survey = "enaho", label = "Real gross income per person per month (soles at Lima prices)", type = "mean",
+    recipe = function(year, cache) .recipe_enaho_real(year, cache, "inghog1d"),
+    official = list(`2025` = c(national = 1252, urban = 1362, rural = 776)),
+    source = c(`2025` = "INEI, Peru: Evolucion de la pobreza monetaria 2016-2025, informe tecnico (May 2026), charts 2.1, 2.17 and by area, https://cdn.www.gob.pe/uploads/document/file/9911234/8087825-informe-tecnico-de-pobreza-monetaria-2016-2025.pdf")
+  ),
   desempleo = list(
     survey = "epen", label = "Open unemployment rate (labour force, 14 years and over)",
     recipe = function(year, cache) .recipe_epen(year, cache, "unemployment"),
@@ -179,7 +243,7 @@ fa_indicator <- function(id, year, by = "national", cache = fa_cache(), level = 
   if (!is.numeric(year) || length(year) != 1L) .abort("bad_input", "`year` must be one year.")
   ind <- .indicators[[id]]
   design <- ind$recipe(as.integer(year), cache)
-  out <- fa_estimate(design, "fa_y", type = "prop", by = by, level = level)
+  out <- fa_estimate(design, "fa_y", type = if (is.null(ind$type)) "prop" else ind$type, by = by, level = level)
   out$var <- id
   off <- ind$official[[as.character(year)]]
   key <- if (by == "national") "national" else out$domain

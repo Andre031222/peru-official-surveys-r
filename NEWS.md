@@ -1,5 +1,12 @@
 # faperu (development version)
 
+- Four new ready indicators from the ENAHO Sumaria module, checked against INEI's technical report
+  on poverty 2016-2025: `brecha_pobreza` and `severidad_pobreza` (Foster-Greer-Thorbecke gap and
+  severity, 2016-2025, national, urban and rural) and `gasto_real` and `ingreso_real` (real
+  spending and gross income per person per month at Lima prices, 2025). `fa_indicator()` now also
+  returns means, not only shares.
+- `VALIDATION.md` and `data-raw/validation.R`: every official INEI figure the ready indicators
+  reproduce, 127 of 127 from 2014 to 2025, with its source.
 - New vignette `vignette("instalar", package = "faperu")`: the step-by-step install guide, in
   Spanish, now ships with the package, with the Mac and `Rscript` fixes.
 

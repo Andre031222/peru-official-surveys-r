@@ -8,7 +8,7 @@
 [![R CMD check](https://img.shields.io/badge/R_CMD_check-OK-2E7D32?style=flat-square)](#tests-and-performance)
 [![Tests](https://img.shields.io/badge/Tests-379_passing-2E7D32?style=flat-square)](tests/testthat/)
 [![Sources](https://img.shields.io/badge/Sources-10-C0392B?style=flat-square)](#the-ten-sources)
-[![Official figures](https://img.shields.io/badge/INEI_figures_2014--2025-61_reproduced-7B1FA2?style=flat-square)](#analyse-the-data)
+[![Official figures](https://img.shields.io/badge/INEI_figures_2014--2025-127_of_127_reproduced-7B1FA2?style=flat-square)](VALIDATION.md)
 
 faperu downloads, caches, checks (SHA-256), reads and weights ten official Peruvian data sources:
 ENAHO, ENDES, ENA, EPEN, ENAPRES, ENUT, ENARES and the Annual Economic Survey from INEI, the School
@@ -82,7 +82,7 @@ e <- fa_read("enaho", 2024, "5", file = "500",
 | Check | Result |
 |---|---|
 | Surveys with a verified design | 7 of 8 (EEA approximate), plus 2 censuses |
-| Official INEI figures reproduced | 61 of 61, from 2014 to 2025 |
+| Official INEI figures reproduced | 127 of 127, from 2014 to 2025 ([VALIDATION.md](VALIDATION.md)) |
 | Cross-format check (CSV = Stata = SPSS) | Same values |
 | `R CMD check` (vignette, local and online tests) | Status OK |
 | Tests | 379 passing, 0 failing |
@@ -125,10 +125,11 @@ s$facpob <- s$factor07 * s$mieperho        # weight by persons
 fa_estimate(fa_design(s, "enaho", weight = "facpob"), "pobre", type = "prop", by = "area")
 ```
 
-Seven indicators reproduce 61 figures that INEI published from 2014 to 2025 (monetary and extreme poverty,
-unemployment, informality, child anaemia under two definitions and women among agricultural
-producers); `fa_indicators()`
-lists them with their sources. `fa_link()` joins estimates from different surveys by department
+Eleven indicators reproduce 127 figures that INEI published from 2014 to 2025 (monetary and extreme
+poverty, the poverty gap and severity, real spending and income per person, unemployment,
+informality, child anaemia under two definitions and women among agricultural producers);
+`fa_indicators()` lists them with their sources, and [VALIDATION.md](VALIDATION.md) shows every
+figure next to INEI's, rebuilt with `data-raw/validation.R`. `fa_link()` joins estimates from different surveys by department
 or district and year.
 
 ## Functions
