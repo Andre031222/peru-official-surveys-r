@@ -1,6 +1,11 @@
 ---
 title: "Instalar paso a paso"
 description: "Desde cero: R, RStudio y faperu, sin experiencia previa."
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Instalar paso a paso}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
 ---
 
 ```{r, include = FALSE}
@@ -8,6 +13,8 @@ knitr::opts_chunk$set(eval = FALSE)
 ```
 
 Esta guía es para quien nunca instaló un paquete de R. Son cuatro pasos y toman unos diez minutos.
+Una vez instalado faperu, la vuelves a abrir en R con `vignette("instalar", package = "faperu")`,
+y en la web, con dibujos de cada paso, en <https://faperu.ftorres.org/install>.
 
 ## 1. Instalar R
 
@@ -21,7 +28,7 @@ Descarga R desde [CRAN](https://cran.r-project.org/) e instálalo con las opcion
 
 ## 2. Instalar RStudio (opcional, recomendado)
 
-[RStudio Desktop](https://posit.co/download/rstudio-desktop/) es gratuito y hace más cómodo trabajar
+[RStudio Desktop](https://posit.co/downloads) es gratuito y hace más cómodo trabajar
 con R. Ábrelo después de instalar R.
 
 ## 3. Instalar faperu
@@ -72,6 +79,8 @@ Si ves la lista de las diez fuentes, ya está. Para bajar tu primer módulo, sig
 | `there is no package called 'remotes'` | Solo para la vía GitHub: ejecuta primero `install.packages("remotes")`. |
 | Error al compilar en Linux | Instala las bibliotecas del sistema: `libcurl4-openssl-dev` y `libssl-dev`. |
 | `HTTP 404` o la descarga se corta | El portal del INEI puede estar lento; vuelve a ejecutar, faperu continúa donde quedó. |
+| En Mac, R se cierra al descargar (*segmentation fault*) | Algunos paquetes que faperu usa (curl, cli, vctrs) se instalaron para otra versión de R. Reinstálalos desde el código fuente: `install.packages(c("curl", "cli", "vctrs"), type = "source")`. Pasa sobre todo con el R de Homebrew. |
+| `Rscript` devuelve listas vacías (Mac o servidor) | Actualiza faperu a 0.4.4 o más nuevo; si no puedes, ejecuta antes `export LANG=es_PE.UTF-8`. |
 | No sabes qué módulo usar | Búscalo en el [explorador en línea](https://faperu.ftorres.org/explore) y copia el código. |
 
 Las descargas se guardan en una carpeta de caché (`fa_cache()`), así que cada archivo se baja una

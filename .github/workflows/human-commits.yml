@@ -1,0 +1,34 @@
+# Every commit in this repository is signed by a person. This check fails a
+# push or pull request whose commits name an AI tool as co-author or author
+# (Co-authored-by trailers, "Generated with" lines, bot e-mail addresses).
+name: human-commits
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: No AI co-authors
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ]; then
+            RANGE="$HEAD"; LIMIT="-n 50"
+          else
+            RANGE="$BASE..$HEAD"; LIMIT=""
+          fi
+          PATTERN='(co-authored-by:.*(claude|anthropic|copilot|chatgpt|openai|gpt|gemini|cursor|codeium|devin|\[bot\]))|generated with \[?(claude|copilot|chatgpt|cursor)|noreply@anthropic\.com|copilot@github\.com'
+          bad=$(git log $LIMIT --format='%H%n%an <%ae>%n%B%n----' $RANGE | grep -iE "$PATTERN" || true)
+          if [ -n "$bad" ]; then
+            echo "::error::Commits must not name an AI tool as author or co-author. Remove these lines and push again:"
+            echo "$bad"
+            exit 1
+          fi
+          echo "All commits are by people."

@@ -1,0 +1,8 @@
+#!/bin/sh
+# Refuses a commit message that names an AI tool as co-author.
+# Turn it on once per clone:  git config core.hooksPath .githooks
+if grep -iqE '(co-authored-by:.*(claude|anthropic|copilot|chatgpt|openai|gpt|gemini|cursor|codeium|devin|\[bot\]))|generated with \[?(claude|copilot|chatgpt|cursor)|noreply@anthropic\.com' "$1"; then
+  echo "Commit refused: the message names an AI tool as co-author."
+  echo "Delete the Co-authored-by / Generated with line and commit again."
+  exit 1
+fi

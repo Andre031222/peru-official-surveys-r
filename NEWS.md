@@ -1,3 +1,8 @@
+# faperu (development version)
+
+- New vignette `vignette("instalar", package = "faperu")`: the step-by-step install guide, in
+  Spanish, now ships with the package, with the Mac and `Rscript` fixes.
+
 # faperu 0.4.5
 
 The ready indicators now cover every round, and each year with a published INEI figure is
