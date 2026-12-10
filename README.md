@@ -8,7 +8,7 @@
 [![R CMD check](https://img.shields.io/badge/R_CMD_check-OK-2E7D32?style=flat-square)](#tests-and-performance)
 [![Tests](https://img.shields.io/badge/Tests-379_passing-2E7D32?style=flat-square)](tests/testthat/)
 [![Sources](https://img.shields.io/badge/Sources-10-C0392B?style=flat-square)](#the-ten-sources)
-[![Official figures](https://img.shields.io/badge/INEI_figures_2014--2025-127_of_127_reproduced-7B1FA2?style=flat-square)](VALIDATION.md)
+[![Official figures](https://img.shields.io/badge/INEI_figures_2014--2025-155_of_155_reproduced-7B1FA2?style=flat-square)](VALIDATION.md)
 
 faperu downloads, caches, checks (SHA-256), reads and weights ten official Peruvian data sources:
 ENAHO, ENDES, ENA, EPEN, ENAPRES, ENUT, ENARES and the Annual Economic Survey from INEI, the School
@@ -82,7 +82,7 @@ e <- fa_read("enaho", 2024, "5", file = "500",
 | Check | Result |
 |---|---|
 | Surveys with a verified design | 7 of 8 (EEA approximate), plus 2 censuses |
-| Official INEI figures reproduced | 127 of 127, from 2014 to 2025 ([VALIDATION.md](VALIDATION.md)) |
+| Official INEI figures reproduced | 155 of 155, 2014 to 2025 and the 2017 Census ([VALIDATION.md](VALIDATION.md)) |
 | Cross-format check (CSV = Stata = SPSS) | Same values |
 | `R CMD check` (vignette, local and online tests) | Status OK |
 | Tests | 379 passing, 0 failing |
@@ -129,7 +129,8 @@ Eleven indicators reproduce 127 figures that INEI published from 2014 to 2025 (m
 poverty, the poverty gap and severity, real spending and income per person, unemployment,
 informality, child anaemia under two definitions and women among agricultural producers);
 `fa_indicators()` lists them with their sources, and [VALIDATION.md](VALIDATION.md) shows every
-figure next to INEI's, rebuilt with `data-raw/validation.R`. `fa_link()` joins estimates from different surveys by department
+figure next to INEI's, together with the 28 population counts of the 2017 Census, rebuilt with
+`data-raw/validation.R` (155 of 155). `fa_link()` joins estimates from different surveys by department
 or district and year.
 
 ## Functions

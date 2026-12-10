@@ -1,6 +1,6 @@
 # Validation against official INEI figures
 
-faperu 0.4.5 reproduces **127 of 127** figures that INEI published, at the decimal INEI printed.
+faperu 0.4.5 reproduces **155 of 155** figures that INEI published, at the decimal INEI printed.
 Generated on 2026-12-10 with `data-raw/validation.R`; the table is also in `validation/validation.csv`.
 
 Each figure is computed from the microdata with its sampling design (`fa_indicator()`) and compared
@@ -20,6 +20,7 @@ decimal, money in whole soles. The same comparison runs in the package tests (`t
 | `anemia_6_35` | ENDES | 2024-2025 | 6 | 6 | 0.05 points |
 | `anemia_6_35_rm363` | ENDES | 2014-2025 | 14 | 14 | 0.05 points |
 | `mujeres_productoras` | ENA | 2018-2025 | 6 | 6 | 0.05 points |
+| `poblacion_censada` | CPV | 2017 | 28 | 28 | 0 people |
 
 ## Every figure
 
@@ -204,4 +205,37 @@ decimal, money in whole soles. The same comparison runs in the package tests (`t
 | 2022 | national | 33.35 | 33.4 | yes | [INEI, Productores agropecuarios: principales resultados de la ENA 2018-2019 y 2022-2024](https://www.gob.pe/institucion/inei/informes-publicaciones/6879473) |
 | 2019 | national | 30.78 | 30.8 | yes | [INEI, Productores agropecuarios: principales resultados de la ENA 2018-2019 y 2022-2024](https://www.gob.pe/institucion/inei/informes-publicaciones/6879473) |
 | 2018 | national | 30.03 | 30.0 | yes | [INEI, Productores agropecuarios: principales resultados de la ENA 2018-2019 y 2022-2024](https://www.gob.pe/institucion/inei/informes-publicaciones/6879473) |
+
+### `poblacion_censada`
+
+| Year | Domain | faperu | INEI | Match | Source |
+|---:|---|---:|---:|:---:|---|
+| 2017 | national | 29381884 | 29381884 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | men | 14450757 | 14450757 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.17](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | women | 14931127 | 14931127 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.17](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 01 | 379384 | 379384 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 02 | 1083519 | 1083519 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 03 | 405759 | 405759 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 04 | 1382730 | 1382730 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 05 | 616176 | 616176 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 06 | 1341012 | 1341012 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 07 | 994494 | 994494 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 08 | 1205527 | 1205527 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 09 | 347639 | 347639 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 10 | 721047 | 721047 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 11 | 850765 | 850765 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 12 | 1246038 | 1246038 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 13 | 1778080 | 1778080 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 14 | 1197260 | 1197260 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 15 | 9485405 | 9485405 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 16 | 883510 | 883510 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 17 | 141070 | 141070 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 18 | 174863 | 174863 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 19 | 254065 | 254065 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 20 | 1856809 | 1856809 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 21 | 1172697 | 1172697 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 22 | 813381 | 813381 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 23 | 329332 | 329332 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 24 | 224863 | 224863 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+| 2017 | 25 | 496459 | 496459 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
 

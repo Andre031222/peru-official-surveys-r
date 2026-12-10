@@ -6,7 +6,8 @@
   spending and gross income per person per month at Lima prices, 2025). `fa_indicator()` now also
   returns means, not only shares.
 - `VALIDATION.md` and `data-raw/validation.R`: every official INEI figure the ready indicators
-  reproduce, 127 of 127 from 2014 to 2025, with its source.
+  reproduce, 127 of 127 from 2014 to 2025, plus the 28 population counts of the 2017 Census
+  (total, by sex and by department, exact), with their sources: 155 of 155.
 - New vignette `vignette("instalar", package = "faperu")`: the step-by-step install guide, in
   Spanish, now ships with the package, with the Mac and `Rscript` fixes.
 
