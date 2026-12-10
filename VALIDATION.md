@@ -1,6 +1,6 @@
 # Validation against official INEI figures
 
-faperu 0.4.5 reproduces **194 of 194** figures that INEI and MINEDU published, at the decimal INEI printed.
+faperu 0.4.6 reproduces **221 of 221** figures that INEI and MINEDU published, at the published decimal; census counts exactly.
 Generated on 2026-12-10 with `data-raw/validation.R`; the table is also in `validation/validation.csv`.
 
 Each figure is computed from the microdata with its sampling design (`fa_indicator()`) and compared
@@ -20,6 +20,7 @@ decimal, money in whole soles. The same comparison runs in the package tests (`t
 | `anemia_6_35` | ENDES | 2024-2025 | 6 | 6 | 0.05 points |
 | `anemia_6_35_rm363` | ENDES | 2014-2025 | 14 | 14 | 0.05 points |
 | `mujeres_productoras` | ENA | 2018-2025 | 6 | 6 | 0.05 points |
+| `dependencia_economica` | ENARES | 2024 | 27 | 27 | 0.05 points |
 | `poblacion_censada` | CPV | 2017 | 28 | 28 | 0 people |
 | `matricula_publica` | CE | 2025 | 39 | 39 | 0 people |
 
@@ -207,6 +208,38 @@ decimal, money in whole soles. The same comparison runs in the package tests (`t
 | 2019 | national | 30.78 | 30.8 | yes | [INEI, Productores agropecuarios: principales resultados de la ENA 2018-2019 y 2022-2024](https://www.gob.pe/institucion/inei/informes-publicaciones/6879473) |
 | 2018 | national | 30.03 | 30.0 | yes | [INEI, Productores agropecuarios: principales resultados de la ENA 2018-2019 y 2022-2024](https://www.gob.pe/institucion/inei/informes-publicaciones/6879473) |
 
+### `dependencia_economica`
+
+| Year | Domain | faperu | INEI | Match | Source |
+|---:|---|---:|---:|:---:|---|
+| 2024 | national | 28.61 | 28.6 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 01 | 30.14 | 30.1 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 02 | 37.46 | 37.5 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 03 | 17.80 | 17.8 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 04 | 22.45 | 22.5 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 05 | 24.09 | 24.1 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 06 | 29.99 | 30.0 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 07 | 30.07 | 30.1 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 08 | 22.47 | 22.5 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 09 | 27.08 | 27.1 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 10 | 25.87 | 25.9 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 11 | 28.33 | 28.3 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 12 | 22.51 | 22.5 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 13 | 40.69 | 40.7 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 14 | 45.10 | 45.1 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 15LM | 29.38 | 29.4 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 15RL | 28.59 | 28.6 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 16 | 20.56 | 20.6 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 17 | 12.10 | 12.1 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 18 | 19.63 | 19.6 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 19 | 25.47 | 25.5 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 20 | 32.42 | 32.4 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 21 | 16.72 | 16.7 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 22 | 23.38 | 23.4 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 23 | 17.26 | 17.3 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 24 | 24.83 | 24.8 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+| 2024 | 25 | 21.03 | 21.0 | yes | [INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf) |
+
 ### `poblacion_censada`
 
 | Year | Domain | faperu | INEI | Match | Source |
@@ -292,6 +325,6 @@ These sources have no figure in the table above. The reason for each:
 |---|---|---|
 | ENUT 2024 | Daily time in unpaid work by sex (INEI, ENUT 2024 main results, chart III.1.1) | The public microdata have no time-use diary: chapter 600 holds only an observations field. Not reproducible with the files INEI publishes. |
 | ENAPRES 2024 | Urban population aged 15 and over victim of a crime in the last 12 months, 27.1% (INEI, Victimizacion en el Peru 2025) | Closest so far 26.5% (P615 items without vandalism, weight FACTOR_CAP600B, 15 and over); 29.6% with vandalism. INEI's exact list of crimes is not given in the report. |
-| ENARES | Violence indicators | Not attempted yet. |
-| EEA | Figures by economic sector | Not attempted yet: INEI publishes no table that comes straight from the sample. |
+| ENARES 2024 | Standard errors and confidence intervals of `dependencia_economica` | Estimates and sample sizes are equal; standard errors and 95% intervals (logit) differ by 0.1 to 0.2 points, most likely because INEI publishes no strata variable for ENARES, so the design has none. |
+| EEA 2024 | Figures by economic sector | No published table of results was found; the EEA 2024 also measures the economic year 2023. |
 

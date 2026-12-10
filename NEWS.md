@@ -1,4 +1,4 @@
-# faperu (development version)
+# faperu 0.4.6
 
 - Four new ready indicators from the ENAHO Sumaria module, checked against INEI's technical report
   on poverty 2016-2025: `brecha_pobreza` and `severidad_pobreza` (Foster-Greer-Thorbecke gap and
@@ -8,8 +8,9 @@
 - `VALIDATION.md` and `data-raw/validation.R`: every official INEI figure the ready indicators
   reproduce, 127 of 127 from 2014 to 2025, plus the 28 population counts of the 2017 Census
   (total, by sex and by department) and the 39 public-enrolment counts of the 2025 School Census
-  (by level and area), all exact, with their sources. What is not reproduced yet (ENUT, ENAPRES,
-  ENARES, EEA) is listed with the reason.
+  (by level and area), all exact, and the 27 ENARES 2024 estimates of women's economic dependence
+  (national and by department): 221 of 221, with their sources. What is not reproduced yet (ENUT,
+  ENAPRES, EEA) is listed with the reason.
 - School Census: every module code is now unique. Files that come in parts shared one code
   ("01 Matricula_01", "01 Matricula_02"), so `fa_read()` could not pick one; they are now "01_01",
   "01_02". In 2025 the register of school premises is "00L", apart from the register of services

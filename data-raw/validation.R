@@ -113,6 +113,34 @@ for (lv in names(ce_levels)) {
     domain = paste0(lv, ":", names(got)), unit = "people",
     faperu = unname(got), inei = unname(ce_official[lv, names(got)]), source = ce_src, stringsAsFactors = FALSE)
 }
+
+# ENARES 2024: women aged 18 and over, currently or formerly in union, under
+# economic dependence on their partner or former partner, following INEI's
+# indicator sheet 8.3.16 (annex of the ENARES 2024 report), national and by
+# department (Lima Metropolitana and Region Lima apart), against table 1.09.
+enares_src <- "INEI, Encuesta Nacional sobre Relaciones Sociales ENARES 2024, informe de principales resultados, table 1.09, https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib2031/libro.pdf"
+enares_official <- c(`national` = 28.6, `01` = 30.1, `02` = 37.5, `03` = 17.8, `04` = 22.5, `05` = 24.1, `06` = 30.0, `07` = 30.1, `08` = 22.5, `09` = 27.1, `10` = 25.9, `11` = 28.3, `12` = 22.5, `13` = 40.7, `14` = 45.1, `15LM` = 29.4, `15RL` = 28.6, `16` = 20.6, `17` = 12.1, `18` = 19.6, `19` = 25.5, `20` = 32.4, `21` = 16.7, `22` = 23.4, `23` = 17.3, `24` = 24.8, `25` = 21.0)
+ea <- as.data.frame(fa_read("enares", 2024, "1943"))
+eb <- as.data.frame(fa_read("enares", 2024, "1945"))
+eb <- eb[, c("id", grep("^c1p4(03|20)c_c[123]_[1-6]$", names(eb), value = TRUE))]
+em <- merge(ea[, c("id", "conglome", "ccdd", "ccpp", "c1p302", "factor_muj")], eb, by = "id")
+nm <- function(v) suppressWarnings(as.numeric(v))
+q <- function(p, k, i) nm(em[[sprintf("c1%sc_c%d_%d", p, k, i)]])
+any6 <- function(f) Reduce(`|`, lapply(1:6, f))
+cur <- any6(function(i) (q("p403", 1, i) %in% c(2, 3, 6) & q("p403", 3, i) %in% 2) | (q("p403", 1, i) %in% c(4, 5) & q("p403", 2, i) %in% 5))
+prev <- any6(function(i) (q("p420", 1, i) %in% c(4, 5) & q("p420", 2, i) %in% 23 & q("p420", 3, i) %in% 2) | (q("p420", 1, i) %in% c(2, 3, 6) & q("p420", 3, i) %in% 2))
+p302 <- nm(em$c1p302)
+em$fa_y <- as.numeric(ifelse(p302 %in% 1:2, cur, prev))
+em <- em[p302 %in% 1:5 & !is.na(nm(em$factor_muj)), ]
+em$dom <- sprintf("%02d", nm(em$ccdd))
+lima <- em$dom == "15"
+em$dom[lima] <- ifelse(nm(em$ccpp[lima]) == 1, "15LM", "15RL")
+ed <- suppressMessages(fa_design(em, "enares", weight = "factor_muj"))
+got <- c(national = unname(coef(survey::svymean(~fa_y, ed))))
+for (k in setdiff(names(enares_official), "national")) got[k] <- coef(survey::svymean(~fa_y, subset(ed, dom == k)))
+rows[[length(rows) + 1]] <- data.frame(
+  indicator = "dependencia_economica", survey = "ENARES", year = 2024L, domain = names(enares_official), unit = "percent",
+  faperu = 100 * unname(got[names(enares_official)]), inei = unname(enares_official), source = enares_src, stringsAsFactors = FALSE)
 v <- do.call(rbind, rows)
 v$digits <- ifelse(v$unit %in% c("soles", "people"), 0, 1)
 v$match <- round(v$faperu, v$digits) == round(v$inei, v$digits)
@@ -122,11 +150,11 @@ write.csv(v, "validation/validation.csv", row.names = FALSE)
 
 # The report.
 fmt <- function(x, d) formatC(x, format = "f", digits = d)
-by_ind <- split(v, factor(v$indicator, levels = c(ind$id, "poblacion_censada", "matricula_publica")))
+by_ind <- split(v, factor(v$indicator, levels = c(ind$id, "dependencia_economica", "poblacion_censada", "matricula_publica")))
 md <- c(
   "# Validation against official INEI figures",
   "",
-  sprintf("faperu %s reproduces **%d of %d** figures that INEI and MINEDU published, at the decimal INEI printed.",
+  sprintf("faperu %s reproduces **%d of %d** figures that INEI and MINEDU published, at the published decimal; census counts exactly.",
           as.character(packageVersion("faperu")), sum(v$match), nrow(v)),
   sprintf("Generated on %s with `data-raw/validation.R`; the table is also in `validation/validation.csv`.", format(Sys.Date())),
   "",
@@ -163,8 +191,8 @@ md <- c(md, "## Not reproduced yet", "",
   "| Source | Published figure tried | Status |", "|---|---|---|",
   "| ENUT 2024 | Daily time in unpaid work by sex (INEI, ENUT 2024 main results, chart III.1.1) | The public microdata have no time-use diary: chapter 600 holds only an observations field. Not reproducible with the files INEI publishes. |",
   "| ENAPRES 2024 | Urban population aged 15 and over victim of a crime in the last 12 months, 27.1% (INEI, Victimizacion en el Peru 2025) | Closest so far 26.5% (P615 items without vandalism, weight FACTOR_CAP600B, 15 and over); 29.6% with vandalism. INEI's exact list of crimes is not given in the report. |",
-  "| ENARES | Violence indicators | Not attempted yet. |",
-  "| EEA | Figures by economic sector | Not attempted yet: INEI publishes no table that comes straight from the sample. |",
+  "| ENARES 2024 | Standard errors and confidence intervals of `dependencia_economica` | Estimates and sample sizes are equal; standard errors and 95% intervals (logit) differ by 0.1 to 0.2 points, most likely because INEI publishes no strata variable for ENARES, so the design has none. |",
+  "| EEA 2024 | Figures by economic sector | No published table of results was found; the EEA 2024 also measures the economic year 2023. |",
   "")
 writeLines(md, "VALIDATION.md")
 cat(sprintf("%d of %d figures reproduced\n", sum(v$match), nrow(v)))

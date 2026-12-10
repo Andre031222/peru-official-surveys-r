@@ -2,13 +2,13 @@
 
 **One catalog and one way of asking for ten official data sources of Peru: download, verify, read, weight and estimate**
 
-[![Version](https://img.shields.io/badge/Version-0.4.5-17A4AE?style=flat-square)](NEWS.md)
+[![Version](https://img.shields.io/badge/Version-0.4.6-17A4AE?style=flat-square)](NEWS.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-337AB7?style=flat-square)](LICENSE.md)
 [![R >= 4.1](https://img.shields.io/badge/R-%E2%89%A5_4.1-276DC3?style=flat-square&logo=r&logoColor=white)](https://www.r-project.org/)
 [![R CMD check](https://img.shields.io/badge/R_CMD_check-OK-2E7D32?style=flat-square)](#tests-and-performance)
 [![Tests](https://img.shields.io/badge/Tests-379_passing-2E7D32?style=flat-square)](tests/testthat/)
 [![Sources](https://img.shields.io/badge/Sources-10-C0392B?style=flat-square)](#the-ten-sources)
-[![Official figures](https://img.shields.io/badge/INEI_figures_2014--2025-194_of_194_reproduced-7B1FA2?style=flat-square)](VALIDATION.md)
+[![Official figures](https://img.shields.io/badge/INEI_figures_2014--2025-221_of_221_reproduced-7B1FA2?style=flat-square)](VALIDATION.md)
 
 faperu downloads, caches, checks (SHA-256), reads and weights ten official Peruvian data sources:
 ENAHO, ENDES, ENA, EPEN, ENAPRES, ENUT, ENARES and the Annual Economic Survey from INEI, the School
@@ -82,7 +82,7 @@ e <- fa_read("enaho", 2024, "5", file = "500",
 | Check | Result |
 |---|---|
 | Surveys with a verified design | 7 of 8 (EEA approximate), plus 2 censuses |
-| Official INEI and MINEDU figures reproduced | 194 of 194: surveys 2014-2025, 2017 Census, 2025 School Census ([VALIDATION.md](VALIDATION.md)) |
+| Official INEI and MINEDU figures reproduced | 221 of 221: seven sources, 2014-2025, with the 2017 and 2025 censuses ([VALIDATION.md](VALIDATION.md)) |
 | Cross-format check (CSV = Stata = SPSS) | Same values |
 | `R CMD check` (vignette, local and online tests) | Status OK |
 | Tests | 379 passing, 0 failing |
@@ -130,7 +130,7 @@ poverty, the poverty gap and severity, real spending and income per person, unem
 informality, child anaemia under two definitions and women among agricultural producers);
 `fa_indicators()` lists them with their sources, and [VALIDATION.md](VALIDATION.md) shows every
 figure next to INEI's, together with the counts of the 2017 Census and the 2025 School Census, rebuilt with
-`data-raw/validation.R` (194 of 194). `fa_link()` joins estimates from different surveys by department
+`data-raw/validation.R` (221 of 221). `fa_link()` joins estimates from different surveys by department
 or district and year.
 
 ## Functions
