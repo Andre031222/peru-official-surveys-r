@@ -220,7 +220,7 @@ modulos:
   archivos:
     ZIP: 49_Saanee
 - anio: 2025
-  codigo: '00'
+  codigo: 00L
   nombre: 00_Padlocal
   archivos:
     ZIP: 00_Padlocal

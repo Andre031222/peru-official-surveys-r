@@ -113,12 +113,24 @@ fa_catalog <- function(survey, years = NULL) {
                         character()
                       })
     stems <- sub("\\.zip$", "", files, ignore.case = TRUE)
-    x$modulos <- c(x$modulos, lapply(stems, function(f) list(
-      anio = y, codigo = sub("^([0-9]+).*$", "\\1", f), nombre = f, archivos = list(ZIP = f)
-    )))
+    codes <- .escale_codes(stems)
+    x$modulos <- c(x$modulos, Map(function(f, k) list(
+      anio = y, codigo = k, nombre = f, archivos = list(ZIP = f)
+    ), stems, codes, USE.NAMES = FALSE))
   }
   .fa[[x$id]] <- x
   x
+}
+
+# The module code is the number the file name starts with. Some modules come
+# in parts that share that number ("01 Matricula_01", "01 Matricula_02"), so a
+# shared number gets the part number after it ("01_01", "01_02").
+.escale_codes <- function(stems) {
+  code <- sub("^([0-9]+).*$", "\\1", stems)
+  shared <- code %in% code[duplicated(code)]
+  part <- sub("^.*?([0-9]+)\\s*$", "\\1", stems)
+  code[shared] <- ifelse(grepl("[0-9]\\s*$", stems[shared]), paste0(code[shared], "_", part[shared]), stems[shared])
+  make.unique(code, sep = "_")
 }
 
 .escale_files <- function(url) {

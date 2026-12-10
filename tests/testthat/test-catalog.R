@@ -23,3 +23,18 @@ test_that("EPEN files are told apart by period", {
   dep <- x[x$series == "departamentos" & grepl("^Anual", x$period), ]
   expect_equal(nrow(dep), 1)
 })
+
+test_that("module codes are unique within each source and year", {
+  # The catalogs shipped with the package, read as they are (no online lookup).
+  for (f in list.files(system.file("catalog", package = "faperu"), "\\.yaml$", full.names = TRUE)) {
+    m <- yaml::read_yaml(f)$modulos
+    key <- vapply(m, function(e) paste(e$anio, e$codigo, e$serie %||% "", e$periodo %||% ""), "")
+    expect_false(anyDuplicated(key) > 0, label = paste(basename(f), "repeats a module code:", key[duplicated(key)][1]))
+  }
+})
+
+test_that("ESCALE files that share a number get one code each", {
+  expect_equal(.escale_codes(c("01 Matricula_01", "01 Matricula_02", "02 Docentes_01", "03_Local")),
+               c("01_01", "01_02", "02", "03"))
+  expect_equal(.escale_codes(c("00_Padron", "00_Padlocal")), c("00_Padron", "00_Padlocal"))
+})

@@ -131,7 +131,9 @@ test_that("downloads are checked before they are accepted", {
 
 test_that("modules can be named by their name and file names are encoded", {
   m <- fa_catalog("escale", 2025)
-  expect_equal(sum(m$module == "00"), 2L)
+  # The register of services is "00" and the register of premises "00L".
+  expect_equal(m$name[m$module == "00"], "00_Padron")
+  expect_equal(m$name[m$module == "00L"], "00_Padlocal")
   local_mocked_bindings(.multi = function(urls, dest) stop(urls))
   expect_error(fa_download("escale", 2025, "00_Padlocal", cache = tempfile()), "00_Padlocal.zip")
   x <- list(url = "https://x/{anio}/{archivo}")

@@ -79,6 +79,40 @@ if (requireNamespace("redatamx", quietly = TRUE)) {
 } else {
   message("redatamx is not installed: the 2017 Census is left out of the report.")
 }
+
+# The 2025 School Census: public-sector enrolment by level and area, summed
+# from the services register (module 00, TALUM per service; GESTION 1 and 2
+# are public), against MINEDU, ESCALE, Magnitudes Peru, table "Matricula en
+# la gestion publica por area segun niveles y modalidades, 2025". Counts
+# must be equal.
+ce_src <- "MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025, https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf"
+ce_levels <- list(
+  total = c("A1", "A2", "A3", "A5", "B0", "F0", "D1", "D2", "E0", "E1", "E2", "L0", "K0", "P0", "T0", "S0", "M0"),
+  basica_regular = c("A1", "A2", "A3", "A5", "B0", "F0"), inicial_escolarizada = c("A1", "A2", "A3"),
+  inicial_no_escolarizada = "A5", primaria = "B0", secundaria = "F0", basica_alternativa = c("D1", "D2"),
+  basica_especial = c("E0", "E1", "E2"), tecnico_productiva = "L0",
+  superior_no_universitaria = c("K0", "P0", "T0", "S0", "M0"), pedagogica = c("K0", "P0"),
+  tecnologica = c("T0", "S0"), artistica = "M0")
+ce_official <- rbind(
+  total = c(6731402, 4790443, 1940959), basica_regular = c(6225274, 4325518, 1899756),
+  inicial_escolarizada = c(1121038, 777682, 343356), inicial_no_escolarizada = c(149760, 68537, 81223),
+  primaria = c(2712124, 1869522, 842602), secundaria = c(2242352, 1609777, 632575),
+  basica_alternativa = c(151356, 143840, 7516), basica_especial = c(28059, 27109, 950),
+  tecnico_productiva = c(138767, 123680, 15087), superior_no_universitaria = c(187946, 170296, 17650),
+  pedagogica = c(42149, 40190, 1959), tecnologica = c(138211, 122986, 15225), artistica = c(7586, 7120, 466))
+colnames(ce_official) <- c("total", "urban", "rural")
+pad <- as.data.frame(fa_read("escale", 2025, "00"))
+pad <- pad[pad$gestion %in% c("1", "2") & pad$estado %in% "1", ]
+pad$talum <- as.numeric(pad$talum)
+for (lv in names(ce_levels)) {
+  x <- pad[pad$niv_mod %in% ce_levels[[lv]], ]
+  got <- c(total = sum(x$talum, na.rm = TRUE), urban = sum(x$talum[x$area_censo == "1"], na.rm = TRUE),
+           rural = sum(x$talum[x$area_censo == "2"], na.rm = TRUE))
+  rows[[length(rows) + 1]] <- data.frame(
+    indicator = "matricula_publica", survey = "CE", year = 2025L,
+    domain = paste0(lv, ":", names(got)), unit = "people",
+    faperu = unname(got), inei = unname(ce_official[lv, names(got)]), source = ce_src, stringsAsFactors = FALSE)
+}
 v <- do.call(rbind, rows)
 v$digits <- ifelse(v$unit %in% c("soles", "people"), 0, 1)
 v$match <- round(v$faperu, v$digits) == round(v$inei, v$digits)
@@ -88,11 +122,11 @@ write.csv(v, "validation/validation.csv", row.names = FALSE)
 
 # The report.
 fmt <- function(x, d) formatC(x, format = "f", digits = d)
-by_ind <- split(v, factor(v$indicator, levels = c(ind$id, "poblacion_censada")))
+by_ind <- split(v, factor(v$indicator, levels = c(ind$id, "poblacion_censada", "matricula_publica")))
 md <- c(
   "# Validation against official INEI figures",
   "",
-  sprintf("faperu %s reproduces **%d of %d** figures that INEI published, at the decimal INEI printed.",
+  sprintf("faperu %s reproduces **%d of %d** figures that INEI and MINEDU published, at the decimal INEI printed.",
           as.character(packageVersion("faperu")), sum(v$match), nrow(v)),
   sprintf("Generated on %s with `data-raw/validation.R`; the table is also in `validation/validation.csv`.", format(Sys.Date())),
   "",
@@ -123,5 +157,14 @@ for (x in by_ind) {
   md <- c(md, sprintf("| %d | %s | %s | %s | %s | %s |", x$year, x$domain, fmt(x$faperu, fd), fmt(x$inei, d),
                       ifelse(x$match, "yes", "**no**"), link), "")
 }
+# What is not reproduced yet, said plainly.
+md <- c(md, "## Not reproduced yet", "",
+  "These sources have no figure in the table above. The reason for each:", "",
+  "| Source | Published figure tried | Status |", "|---|---|---|",
+  "| ENUT 2024 | Daily time in unpaid work by sex (INEI, ENUT 2024 main results, chart III.1.1) | The public microdata have no time-use diary: chapter 600 holds only an observations field. Not reproducible with the files INEI publishes. |",
+  "| ENAPRES 2024 | Urban population aged 15 and over victim of a crime in the last 12 months, 27.1% (INEI, Victimizacion en el Peru 2025) | Closest so far 26.5% (P615 items without vandalism, weight FACTOR_CAP600B, 15 and over); 29.6% with vandalism. INEI's exact list of crimes is not given in the report. |",
+  "| ENARES | Violence indicators | Not attempted yet. |",
+  "| EEA | Figures by economic sector | Not attempted yet: INEI publishes no table that comes straight from the sample. |",
+  "")
 writeLines(md, "VALIDATION.md")
 cat(sprintf("%d of %d figures reproduced\n", sum(v$match), nrow(v)))

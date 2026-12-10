@@ -1,6 +1,6 @@
 # Validation against official INEI figures
 
-faperu 0.4.5 reproduces **155 of 155** figures that INEI published, at the decimal INEI printed.
+faperu 0.4.5 reproduces **194 of 194** figures that INEI and MINEDU published, at the decimal INEI printed.
 Generated on 2026-12-10 with `data-raw/validation.R`; the table is also in `validation/validation.csv`.
 
 Each figure is computed from the microdata with its sampling design (`fa_indicator()`) and compared
@@ -21,6 +21,7 @@ decimal, money in whole soles. The same comparison runs in the package tests (`t
 | `anemia_6_35_rm363` | ENDES | 2014-2025 | 14 | 14 | 0.05 points |
 | `mujeres_productoras` | ENA | 2018-2025 | 6 | 6 | 0.05 points |
 | `poblacion_censada` | CPV | 2017 | 28 | 28 | 0 people |
+| `matricula_publica` | CE | 2025 | 39 | 39 | 0 people |
 
 ## Every figure
 
@@ -238,4 +239,59 @@ decimal, money in whole soles. The same comparison runs in the package tests (`t
 | 2017 | 23 | 329332 | 329332 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
 | 2017 | 24 | 224863 | 224863 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
 | 2017 | 25 | 496459 | 496459 | yes | [INEI, Peru: Perfil Sociodemografico, Censos Nacionales 2017, table 1.5](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1539/cap01.pdf) |
+
+### `matricula_publica`
+
+| Year | Domain | faperu | INEI | Match | Source |
+|---:|---|---:|---:|:---:|---|
+| 2025 | artistica:rural | 466 | 466 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | artistica:total | 7586 | 7586 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | artistica:urban | 7120 | 7120 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | basica_alternativa:rural | 7516 | 7516 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | basica_alternativa:total | 151356 | 151356 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | basica_alternativa:urban | 143840 | 143840 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | basica_especial:rural | 950 | 950 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | basica_especial:total | 28059 | 28059 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | basica_especial:urban | 27109 | 27109 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | basica_regular:rural | 1899756 | 1899756 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | basica_regular:total | 6225274 | 6225274 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | basica_regular:urban | 4325518 | 4325518 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | inicial_escolarizada:rural | 343356 | 343356 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | inicial_escolarizada:total | 1121038 | 1121038 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | inicial_escolarizada:urban | 777682 | 777682 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | inicial_no_escolarizada:rural | 81223 | 81223 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | inicial_no_escolarizada:total | 149760 | 149760 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | inicial_no_escolarizada:urban | 68537 | 68537 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | pedagogica:rural | 1959 | 1959 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | pedagogica:total | 42149 | 42149 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | pedagogica:urban | 40190 | 40190 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | primaria:rural | 842602 | 842602 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | primaria:total | 2712124 | 2712124 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | primaria:urban | 1869522 | 1869522 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | secundaria:rural | 632575 | 632575 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | secundaria:total | 2242352 | 2242352 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | secundaria:urban | 1609777 | 1609777 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | superior_no_universitaria:rural | 17650 | 17650 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | superior_no_universitaria:total | 187946 | 187946 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | superior_no_universitaria:urban | 170296 | 170296 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | tecnico_productiva:rural | 15087 | 15087 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | tecnico_productiva:total | 138767 | 138767 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | tecnico_productiva:urban | 123680 | 123680 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | tecnologica:rural | 15225 | 15225 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | tecnologica:total | 138211 | 138211 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | tecnologica:urban | 122986 | 122986 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | total:rural | 1940959 | 1940959 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | total:total | 6731402 | 6731402 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+| 2025 | total:urban | 4790443 | 4790443 | yes | [MINEDU, ESCALE, Magnitudes Peru: public enrolment by level and area, 2025](https://escale.minedu.gob.pe/documents/inicio/Publicaciones/Boletin%20regional/Magnitudes-PERU.pdf) |
+
+## Not reproduced yet
+
+These sources have no figure in the table above. The reason for each:
+
+| Source | Published figure tried | Status |
+|---|---|---|
+| ENUT 2024 | Daily time in unpaid work by sex (INEI, ENUT 2024 main results, chart III.1.1) | The public microdata have no time-use diary: chapter 600 holds only an observations field. Not reproducible with the files INEI publishes. |
+| ENAPRES 2024 | Urban population aged 15 and over victim of a crime in the last 12 months, 27.1% (INEI, Victimizacion en el Peru 2025) | Closest so far 26.5% (P615 items without vandalism, weight FACTOR_CAP600B, 15 and over); 29.6% with vandalism. INEI's exact list of crimes is not given in the report. |
+| ENARES | Violence indicators | Not attempted yet. |
+| EEA | Figures by economic sector | Not attempted yet: INEI publishes no table that comes straight from the sample. |
 
